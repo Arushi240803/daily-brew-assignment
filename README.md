@@ -1,158 +1,493 @@
-# Daily Brew: take-home assignment (Part B + Part A)
+# Daily Brew – Take-Home Assignment
 
-Fictional D2C coffee brand. This repo contains:
-- **Part B (mandatory):** make the "Brew Buddy" AI assistant cheaper using **retrieval**, and measure it honestly.
-- **Part A (my optional choice):** a reusable product page template + a date-driven offer banner (React).
-- Part C is not built.
+A fictional D2C coffee brand project consisting of two parts:
 
-> ## Honest status
-> - **Built and tested without an API key:** knowledge base, 15 evaluation questions, baseline, retrieval assistant,
->   evaluation/comparison scripts, 34 Part B tests, 16 Part A tests, Part A production build.
-> - **PENDING (needs a real API key):** every real measurement: tokens, cost, latency and good-answer scores.
->   The results table below is **empty on purpose**. No number in it has been made up.
+- **Part A (Optional):** A reusable, data-driven product page built with React and Vite, featuring a date-driven offer banner.
+- **Part B (Mandatory):** Brew Buddy, an AI-powered customer support assistant optimized using retrieval to reduce LLM token usage and cost.
 
-## Results (fill in after the real run)
+Part C is not implemented.
 
-| Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (INR) | Avg latency (s) | Good answers (out of 15) |
-|---|---|---|---|---|---|
-| Baseline | PENDING | PENDING | PENDING | PENDING | PENDING |
-| Mine (retrieval) | PENDING | PENDING | PENDING | PENDING | PENDING |
+---
 
-After the real run, `python compare.py` writes `ai-assistant/comparison_report.md` with these numbers, the
-reduction percentages and the pricing used. Paste that table here.
+## Table of Contents
 
-**Cost formula**
-```
-cost per question (USD)        = (avg_input_tokens x input_price_per_1M + avg_output_tokens x output_price_per_1M) / 1,000,000
-cost per 1,000 questions (INR) = cost per question (USD) x 1000 x USD_TO_INR
-```
-Prices are not hardcoded: you copy them from your provider's pricing page into `.env`
-(`PRICE_INPUT_PER_M_USD`, `PRICE_OUTPUT_PER_M_USD`, `USD_TO_INR`). The report prints the values it used.
-Token counts are the numbers the provider returns in its API response, not my estimates.
+1. Project Overview
+2. Technology Stack
+3. Project Structure
+4. Part A – Product Page
+5. Part B – Brew Buddy AI Assistant
+6. Retrieval Approach
+7. Evaluation Methodology
+8. Evaluation Results
+9. Setup and Installation
+10. Running the Project
+11. API Configuration
+12. Known Limitations
+13. Future Improvements
 
-## Project structure
-```
+---
+
+## 1. Project Overview
+
+The objective of this assignment was to build a reusable product page and improve the efficiency of an AI customer support assistant.
+
+The main focus of Part B was to compare a baseline assistant that sends the entire knowledge base with every request against an improved assistant that retrieves only relevant knowledge base entries.
+
+The comparison considers:
+
+- Input and output token usage
+- Total token consumption
+- Estimated API cost
+- Response latency
+- Answer quality through manual grading
+
+---
+
+## 2. Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript, CSS |
+| Product Data | JSON |
+| Backend / AI Assistant | Python |
+| LLM Provider | Google Gemini |
+| Retrieval | BM25, keyword matching, synonyms and Hinglish support |
+| Testing | Python unittest, frontend tests |
+| Version Control | Git and GitHub |
+
+---
+
+## 3. Project Structure
+
+```text
 daily-brew-assignment/
-├── frontend/              Part A: React + Vite product page
-├── products/              Part A: one JSON file per product
-├── config/offer.json      Part A: offer banner config (dates, code, on/off)
-├── ai-assistant/          Part B
-│   ├── kb/                20 knowledge base entries (kb-001..005 from the assignment, kb-006..020 mine)
-│   ├── eval/              questions.txt (15), expected.md (what a good answer contains), checks.json (helper)
-│   ├── baseline.py        whole KB in every prompt (the assignment's starter code, bugs fixed)
-│   ├── main.py            improved assistant: retrieval, 2-3 entries per prompt
-│   ├── retrieval.py       BM25 + synonyms/Hinglish + safety rules
-│   ├── llm.py             the ONLY file that talks to an API (provider/model/key from environment variables)
-│   ├── kb_loader.py       reads kb/*.txt
-│   ├── run_eval.py        runs both versions on the same 15 questions
-│   ├── grade.py           helps you grade answers good/bad by hand
-│   ├── compare.py         builds the comparison report
-│   ├── tests/             34 tests (no API needed)
-│   ├── .env.example       settings template
-│   └── results_*.json     created by real runs (mock runs create *.mock.json, which are git-ignored)
-├── ai-logs/               your REAL AI session logs go here
-├── CLAUDE.md  AI_NOTES.md  README.md  .gitignore
+│
+├── frontend/                   # Part A: React product page
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── data/
+│   │   ├── pages/
+│   │   ├── styles/
+│   │   └── utils/
+│   ├── tests/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── products/                   # Product JSON data
+│   ├── classic-cold-brew.json
+│   └── hazelnut-cold-brew.json
+│
+├── config/
+│   └── offer.json              # Offer configuration
+│
+├── ai-assistant/               # Part B: Brew Buddy
+│   ├── kb/                     # 20 knowledge base entries
+│   ├── eval/
+│   │   ├── questions.txt
+│   │   ├── expected.md
+│   │   ├── checks.json
+│   │   ├── grades_baseline.json
+│   │   └── grades_mine.json
+│   ├── tests/
+│   ├── baseline.py
+│   ├── main.py
+│   ├── retrieval.py
+│   ├── llm.py
+│   ├── kb_loader.py
+│   ├── run_eval.py
+│   ├── grade.py
+│   ├── compare.py
+│   ├── requirements.txt
+│   ├── .env.example
+│   ├── results_baseline.json
+│   ├── results_mine.json
+│   └── comparison_report.md
+│
+├── ai-logs/                    # AI development session logs
+├── AI_NOTES.md
+├── CLAUDE.md
+├── .gitignore
+└── README.md
 ```
 
-## Prerequisites
-Node.js 18+ (Part A) and Python 3.10+ (Part B). Part B needs **no packages** for tests and mock mode;
-`requests` is needed only for real API calls.
+---
 
-## Run Part A (PowerShell)
+## 4. Part A – Reusable Product Page
+
+### Features
+
+- Reusable React product page template.
+- Two products: Classic Cold Brew and Hazelnut Cold Brew.
+- Product information stored separately in JSON files.
+- Product switcher to change between products.
+- Product image gallery.
+- Product benefits, ingredients and serving information.
+- Pricing and reviews.
+- Frequently Asked Questions section.
+- Configurable offer banner driven by dates and offer settings.
+- Responsive layout for different screen sizes.
+
+### Product Data
+
+Each product has its own JSON file inside the `products/` directory.
+
+This separates product content from UI components and makes it easier to add more products without duplicating the page implementation.
+
+### Offer Banner
+
+The offer banner is configured through:
+
+```text
+config/offer.json
+```
+
+It supports:
+
+- Enable/disable functionality.
+- Offer code.
+- Start and end dates.
+- Date-driven visibility.
+
+For testing, the frontend supports a date override through a URL query parameter.
+
+Example:
+
+```text
+http://localhost:5173/?now=2027-01-05
+```
+
+This allows testing the banner against a simulated date.
+
+---
+
+## 5. Part B – Brew Buddy AI Assistant
+
+Brew Buddy is a customer support assistant for the fictional Daily Brew coffee brand.
+
+It uses a knowledge base containing 20 entries covering product information, delivery, returns, order support, health-related questions and other customer queries.
+
+Two implementations are compared.
+
+### Baseline Assistant
+
+The baseline implementation sends the entire knowledge base with every user question.
+
+This provides the model with all available information but increases input token usage and API cost.
+
+Implementation:
+
+```text
+ai-assistant/baseline.py
+```
+
+### Improved Assistant
+
+The improved implementation uses retrieval to select relevant knowledge base entries before sending the prompt to the LLM.
+
+Instead of including all 20 entries, it generally includes only 2–3 relevant entries.
+
+Implementation:
+
+```text
+ai-assistant/main.py
+```
+
+---
+
+## 6. Retrieval Approach
+
+The retrieval implementation uses BM25-based keyword ranking with additional synonym and Hinglish support.
+
+The retrieval process works as follows:
+
+1. **Text preprocessing:** Converts the query to lowercase, removes filler words and lightly normalizes words.
+2. **Synonym expansion:** Adds helper terms for common synonyms and Hinglish expressions.
+3. **BM25 scoring:** Scores the knowledge base entries based on their relevance to the user's query.
+4. **Safety rules:** Ensures important medical and order-related information is included for relevant questions.
+5. **Entry selection:** Selects up to three relevant entries. Entries with zero relevance are not added as filler.
+
+### Safety and Response Rules
+
+The improved assistant also includes prompt-level rules to:
+
+- Handle angry customers with empathy.
+- Support Hinglish queries.
+- Avoid guessing order status.
+- Avoid inventing information.
+- Provide concise responses.
+- Handle medical questions carefully using the relevant knowledge base information.
+
+For example, medical-looking queries trigger the inclusion of the relevant medical knowledge base entry (`kb-003`), while order-status questions include `kb-004`.
+
+---
+
+## 7. Evaluation Methodology
+
+Both assistants were evaluated using the same set of 15 questions.
+
+The evaluation process:
+
+1. Run the baseline assistant on all 15 questions.
+2. Run the improved retrieval assistant on the same questions.
+3. Record token usage, response time and estimated cost.
+4. Manually grade the generated answers against the expected answer criteria.
+5. Generate a comparison report.
+
+### Evaluation Files
+
+| File | Purpose |
+|---|---|
+| `eval/questions.txt` | Evaluation questions |
+| `eval/expected.md` | Expected answer criteria |
+| `eval/grades_baseline.json` | Manual grading for baseline |
+| `eval/grades_mine.json` | Manual grading for improved assistant |
+| `results_baseline.json` | Baseline evaluation results |
+| `results_mine.json` | Improved evaluation results |
+| `comparison_report.md` | Generated comparison report |
+
+The evaluation used the Gemini API through environment-based configuration.
+
+---
+
+## 8. Evaluation Results
+
+The following results were obtained from the real Gemini evaluation and manual grading.
+
+### Baseline vs Improved Assistant
+
+| Metric | Baseline | Improved |
+|---|---:|---:|
+| Average input tokens | 1,174 | 438 |
+| Average output tokens | 43 | 42 |
+| Average total tokens | 1,218 | 480 |
+| Estimated cost per 1,000 questions | ₹42.56 | ₹21.92 |
+| Average latency | 0.96 sec | 1.20 sec |
+| Good answers | 15/15 | 15/15 |
+
+### Key Observations
+
+**1. Input token reduction**
+
+The improved assistant reduced average input token usage by approximately 62.7%.
+
+**2. Total token reduction**
+
+Average total token consumption decreased by approximately 60.6%.
+
+**3. Cost reduction**
+
+Estimated API cost per 1,000 questions decreased by approximately 48.5%.
+
+**4. Answer quality**
+
+Both implementations received 15 out of 15 good answers in manual grading.
+
+**5. Latency trade-off**
+
+Average response latency increased by approximately 25.1% in the improved implementation.
+
+This is an important trade-off because retrieval introduces additional processing time.
+
+### Conclusion
+
+The retrieval-based assistant significantly reduced token consumption and estimated API cost while maintaining the same manually graded answer quality on the evaluation set.
+
+However, the improved implementation had slightly higher average latency.
+
+For this experiment, retrieval was effective in reducing prompt size and estimated cost, although latency remains an area for further optimization.
+
+*Note: Cost figures are estimates based on the configured Gemini pricing and recorded token usage. Actual charges may vary depending on the provider, model and account tier.*
+
+---
+
+## 9. Setup and Installation
+
+### Prerequisites
+
+- Node.js 18 or later.
+- Python 3.10 or later.
+- Git.
+- A Gemini API key for real LLM evaluations.
+
+Mock mode and automated Python tests do not require an API key.
+
+---
+
+## 10. Running the Project
+
+### Part A – Frontend
+
+Open PowerShell and run:
+
 ```powershell
 cd frontend
 npm install
-npm run dev        # open http://localhost:5173
-npm test           # 16 tests
-npm run build      # production build
+npm run dev
 ```
-Click the two product tabs to switch products (both render from JSON). In dev mode,
-`http://localhost:5173/?now=2027-01-05` pretends it is that date and the offer banner disappears.
 
-## Run Part B (PowerShell)
+Open:
+
+```text
+http://localhost:5173
+```
+
+To run frontend tests:
+
+```powershell
+npm test
+```
+
+To create a production build:
+
+```powershell
+npm run build
+```
+
+### Part B – AI Assistant
+
+Open another PowerShell terminal:
+
 ```powershell
 cd ai-assistant
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-pip install -r requirements.txt
-
-python -m unittest discover -s tests -v   # run the tests (no API key needed)
-python run_eval.py --mock                 # offline check that everything runs (NOT real numbers)
-python main.py "Is it okay to drink coffee during pregnancy?"   # ask one question (mock until you add a key)
 ```
 
-### Configure the API key (when you have one)
-1. Create a key with a low-cost provider (Google AI Studio for Gemini or Groq both have free tiers).
-2. `Copy-Item .env.example .env`, then open `.env` (`notepad .env`).
-3. Set `LLM_PROVIDER` (`gemini`, `groq` or `openai`), `LLM_MODEL` (a cheap model from that provider's model list),
-   `LLM_API_KEY`, and the three pricing values from the provider's pricing page.
-   On a free tier set `LLM_DELAY_S=5` to avoid rate-limit errors.
-4. `.env` is git-ignored. Never commit it.
+Create and activate a virtual environment:
 
-### Run the real evaluation
 ```powershell
-python baseline.py                # baseline only -> results_baseline.json
-python main.py                    # improved only -> results_mine.json
-# or both at once on the same 15 questions:
-python run_eval.py
-python run_eval.py --ablation     # optional: also retrieval + the ORIGINAL prompt (see "Fairness" below)
-python grade.py                   # you mark each answer good/bad against eval/expected.md
-python compare.py                 # writes comparison_report.md
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
-A real run makes about 30 short API calls (15 per version), so cost is a few rupees at most, usually zero on a free tier.
 
-## How retrieval works (and why I chose it)
-Why retrieval: the baseline pastes all 20 entries into every prompt, but a question usually needs 1-2 of them.
-Retrieval attacks the biggest cost (input tokens), keeps answers grounded in the same knowledge base,
-and is easy to explain. Steps in `retrieval.py`:
-1. Lowercase the question, remove filler words, lightly stem words (`days` -> `day`).
-2. Add a few helper words for synonyms and Hinglish (`kitne din` -> `days`, `dawai` -> `medication`).
-3. Score every entry with **BM25** (a standard keyword-ranking formula; I wrote it in about 25 lines, no library).
-4. **Safety rules so retrieval cannot drop important information:** a medical-looking question (pregnancy, heart,
-   medicine, doctor, Hinglish words...) always includes `kb-003` first; an order-status question always includes `kb-004`.
-5. Keep at most 3 entries. Entries with score 0 are never added as filler, so an off-topic question
-   (e.g. "Who won the IPL?") gets no entries and the prompt tells the model to politely decline.
+Install dependencies:
 
-I also improved the prompt (Hinglish, angry customers, "do not guess order status", "max 4 sentences").
+```powershell
+pip install -r requirements.txt
+```
 
-### Fairness note (important when reading the results)
-The improved version changes **two** things: retrieval **and** a stricter, shorter-answer prompt. A lower
-output-token count could come from the prompt, not retrieval. `python run_eval.py --ablation` also runs
-"retrieval + the original baseline prompt" (`results_ablation.json`) so the two effects can be separated.
-Latency has network noise; with 15 questions, treat small differences as noise.
+Run automated tests:
 
-## Dubai bonus
-To add a second country without copy-pasting everything:
-- **One shared knowledge base + small per-market overrides.** Brewing, storage, caffeine and health-safety are the same
-  everywhere, so they stay as single entries. Entries that differ (shipping, returns, offers, support hours) get a
-  `market` field (`all`, `in`, `ae`), and retrieval only searches entries for the customer's market.
-- **A `markets/ae.json` config** holds currency (AED), prices, delivery times, free-shipping threshold and support hours.
-  Prices should be stored as numbers + currency (Part A's product JSON already does this) instead of "₹" typed inside text.
-- **English and Arabic:** keep the knowledge base in English and instruct the model to reply in the customer's language
-  (the Hinglish rule already works this way). Have a native Arabic speaker review the replies, and re-run the 15-question
-  evaluation with Arabic questions. Arabic costs more tokens, so measure cost again.
-- The medical rule and the "do not invent" rule stay identical for every market.
+```powershell
+python -m unittest discover -s tests -v
+```
 
-## Safe release of Part A (bonus)
-- **Preview:** publish as an unpublished theme/preview URL and review on a real phone first.
-- **Test:** `npm test`, `npm run build`, check 375px/tablet/desktop, check the banner on the first day, last day and the day after.
-- **Roll back:** keep the previous version live until the new one is verified; if something breaks, switch back
-  (or `git revert` and redeploy). A bad offer can be switched off with `"enabled": false` in `config/offer.json`, no code release needed.
+The project contains 34 Python tests.
 
-## Known limitations
-- **No real measurements yet** (no API key). Quality scores are pending my hand grading of real answers.
-- The 15 questions are few, and I wrote both the knowledge base and the questions. After the first retrieval check I
-  split one long KB entry (`kb-009`) so the price question matched. This is a small tuning step on my own test set,
-  so real-world retrieval quality may be lower than the 15-question result suggests.
-- Keyword retrieval can miss paraphrases it has no synonym for (the model then says it lacks information; it does not invent).
-  Embeddings would handle this better but add complexity.
-- The extra KB entries (prices, policies, support email) are fictional content I wrote for this demo.
-- Real-provider code (`llm.py`) is tested only against sample response formats, not live APIs. Model names and prices must be checked on the provider's site.
-- Part A: product photos are generated studio images for this fictional brand, reviews are labelled sample text, "Add to cart" is a demo button, Google Fonts need internet.
+### Run Mock Evaluation
 
-## What I would do with another week
-- Run the evaluation several times and on 50+ questions, with an LLM judge in addition to hand grading.
-- Compare BM25 with embeddings; add a cache and skip the LLM for pure order-status questions (fixed hand-over message).
-- Add model routing (small model for simple questions) and a real Dubai market config.
-- Add a small support-team feedback loop: log unanswered questions and turn them into new KB entries.
-- Part A: a cart, and a visual regression test at 375px.
+```powershell
+python run_eval.py --mock
+```
+
+Mock mode is useful for checking the application flow without making real API calls. Mock results should not be treated as real evaluation measurements.
+
+### Run Real Evaluation
+
+```powershell
+python run_eval.py
+```
+
+Run manual grading:
+
+```powershell
+python grade.py
+```
+
+Generate the comparison report:
+
+```powershell
+python compare.py
+```
+
+The generated report is saved as:
+
+```text
+comparison_report.md
+```
+
+---
+
+## 11. API Configuration
+
+The project supports mock mode and real API providers.
+
+For the real evaluation, Google Gemini was used.
+
+### Configure Gemini
+
+1. Create an API key through Google AI Studio.
+2. Navigate to the `ai-assistant` directory.
+3. Copy the example configuration:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+4. Open the `.env` file and configure:
+
+```env
+LLM_PROVIDER=gemini
+LLM_MODEL=gemini-3.5-flash-lite
+LLM_API_KEY=your_api_key
+
+```
+
+Also configure the pricing and other settings present in `.env.example`.
+
+5. Run the evaluation using the real provider.
+
+### Security
+
+- The actual `.env` file is excluded through `.gitignore`.
+- `.env.example` contains only placeholder configuration.
+- Never commit API keys, passwords or other credentials to GitHub.
+
+The API key is required only for real API calls. Automated tests and mock mode do not require it.
+
+---
+
+## 12. Known Limitations
+
+- The evaluation contains only 15 questions, which is a relatively small test set.
+- Both assistants were manually graded using the same expected-answer criteria. Results may differ on a larger or more diverse test set.
+- The improved implementation changes both retrieval and the prompt. Therefore, token reductions cannot be attributed to retrieval alone.
+- Retrieval is keyword-based and may miss paraphrases that are not covered by the synonym rules.
+- Embedding-based semantic retrieval could improve matching but would add complexity.
+- The knowledge base and evaluation questions were created for this assignment. Some additional product and policy entries contain fictional demo information.
+- The knowledge base was tuned after an initial retrieval check, including splitting `kb-009` to improve price-question matching. This may affect generalization to unseen questions.
+- Latency can vary due to network conditions and additional retrieval processing.
+- Real-provider integration was evaluated using Gemini. Other provider integrations have not been verified through equivalent live evaluations.
+- Part A uses sample reviews, generated product images and a demo Add to Cart button. It is not connected to a real e-commerce backend.
+
+---
+
+## 13. Future Improvements
+
+If given more development time, I would focus on:
+
+1. Expanding the evaluation set from 15 to at least 50 questions.
+2. Testing retrieval against more varied customer queries and paraphrases.
+3. Comparing BM25 with embedding-based semantic retrieval.
+4. Running multiple evaluation rounds to understand latency variation.
+5. Adding an LLM-based evaluation judge alongside manual grading.
+6. Implementing response caching to reduce repeated API calls.
+7. Exploring model routing for simple and complex customer questions.
+8. Adding a feedback loop to identify unanswered customer questions and improve the knowledge base.
+9. Extending the product page with cart functionality and visual regression testing.
+
+---
+
+## Final Summary
+
+This project demonstrates:
+
+- A reusable React product page driven by JSON data.
+- A configurable, date-driven promotional banner.
+- A Python-based customer support assistant.
+- BM25-based knowledge retrieval with synonym and Hinglish support.
+- Safety-focused retrieval and response rules.
+- A comparison between full-knowledge-base prompting and retrieval-based prompting.
+- Real Gemini evaluation with manual answer grading.
+- Measured reductions in token usage and estimated API cost, alongside an observed latency trade-off.
+
+The key outcome of Part B is that the retrieval-based assistant achieved the same manually graded answer quality on the 15-question evaluation set while using fewer tokens and reducing estimated API cost.
