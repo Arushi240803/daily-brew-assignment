@@ -1,0 +1,3 @@
+id: kb-016
+topic: orders
+text: An order can be cancelled or its delivery address changed only before it has shipped. Contact the support team with the order number as soon as possible.

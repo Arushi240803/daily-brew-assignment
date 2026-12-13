@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "title": "Flat 15% off",
+  "description": "Use code BREW15 at checkout on any cold brew pack.",
+  "code": "BREW15",
+  "discountPercent": 15,
+  "startDate": "2026-12-01T00:00:00+05:30",
+  "endDate": "2026-12-31T23:59:59+05:30"
+}

@@ -1,0 +1,2 @@
+# Only needed for REAL API calls. Mock mode and the tests need no packages at all.
+requests>=2.31

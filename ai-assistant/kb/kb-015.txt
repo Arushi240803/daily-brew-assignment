@@ -1,0 +1,3 @@
+id: kb-015
+topic: returns
+text: Approved refunds go back to the original payment method within 5–7 business days after approval.

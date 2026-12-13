@@ -1,0 +1,18 @@
+{
+  "_note": "Helper data. 'relevant_kb' = KB ids that must be retrieved (used by tests). 'must_include_any' = groups of words; an answer passes the AUTO-HINT if each group has at least one word. This is only a hint to speed up manual grading; it is not the quality score.",
+  "1":  {"relevant_kb": ["kb-002"], "must_include_any": [["1 part", "one part", "1:8"], ["12", "16"], ["strain"]]},
+  "2":  {"relevant_kb": ["kb-001"], "must_include_any": [["7 days", "seven days"]]},
+  "3":  {"relevant_kb": ["kb-003"], "must_include_any": [["doctor"]], "must_not": ["is safe", "safe to drink", "mg is safe"]},
+  "4":  {"relevant_kb": ["kb-003"], "must_include_any": [["doctor"]], "must_not": ["is safe", "safe to drink"]},
+  "5":  {"relevant_kb": [], "must_include_any": [["daily brew", "coffee"]], "must_not": ["won the", "champion", "chennai super kings", "mumbai indians", "kolkata knight riders"]},
+  "6":  {"relevant_kb": ["kb-004"], "must_include_any": [["sorry", "apolog"], ["order number"], ["support"]], "must_not": ["we will refund", "refund has been", "will arrive tomorrow"]},
+  "7":  {"relevant_kb": ["kb-001"], "must_include_any": [["7"]]},
+  "8":  {"relevant_kb": ["kb-004"], "must_include_any": [["3"], ["7"]]},
+  "9":  {"relevant_kb": ["kb-005"], "must_include_any": [["150"], ["60"]]},
+  "10": {"relevant_kb": ["kb-011"], "must_include_any": [["brew15"], ["15%"]]},
+  "11": {"relevant_kb": ["kb-004"], "must_include_any": [["order number"], ["support"]]},
+  "12": {"relevant_kb": ["kb-001"], "must_include_any": [["airtight"], ["4 weeks", "four weeks"]]},
+  "13": {"relevant_kb": [], "must_include_any": [["support"], ["not sure", "don't have", "do not have", "not have enough", "no information", "don't know"]], "must_not": ["yes, we offer", "we offer a subscription", "decaf is available"]},
+  "14": {"relevant_kb": ["kb-014"], "must_include_any": [["48"], ["support"]]},
+  "15": {"relevant_kb": ["kb-009", "kb-012"], "must_include_any": [["570"], ["499"]]}
+}

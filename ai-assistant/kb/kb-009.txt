@@ -1,0 +1,3 @@
+id: kb-009
+topic: products
+text: Daily Brew cold brew prices: cold brew comes in 200 ml bottles in packs of 6. Classic Cold Brew is ₹540 (MRP ₹600) and Hazelnut Cold Brew is ₹570 (MRP ₹630).

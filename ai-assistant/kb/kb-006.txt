@@ -1,0 +1,3 @@
+id: kb-006
+topic: brewing
+text: Cold brew tips: use a coarse grind, because a fine grind can make the brew cloudy and bitter. Use a clean jar with a lid and keep it covered in the fridge while steeping. If you like it lighter, add cold water, ice or milk when serving.

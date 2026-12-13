@@ -1,0 +1,41 @@
+{
+  "id": "classic-cold-brew",
+  "name": "Daily Brew Classic Cold Brew",
+  "packSize": "200 ml × 6 pack",
+  "tagline": "Slow-steeped, smooth and ready to pour.",
+  "shortDescription": "Coarse-ground coffee steeped in cold water for hours, so it tastes smooth and mellow instead of sharp. Pour over ice and go.",
+  "price": 540,
+  "mrp": 600,
+  "currency": "INR",
+  "theme": { "accent": "#a8591c", "accentSoft": "#f6e7d8", "bottle": "#4a2a14", "label": "#f3e3cf" },
+  "images": [
+    { "src": "/images/classic-bottle.jpg", "alt": "Single Daily Brew Classic Cold Brew bottle" },
+    { "src": "/images/classic-pack.jpg", "alt": "Six-bottle pack of Daily Brew Classic Cold Brew" },
+    { "src": "/images/classic-glass.jpg", "alt": "Cold brew poured over ice in a glass" }
+  ],
+  "benefits": [
+    { "title": "Smooth, low-bitterness taste", "text": "Cold steeping pulls out the mellow notes of the coffee, so there is less sharp bitterness than in hot coffee." },
+    { "title": "Ready to drink", "text": "No grinder, no filter, no waiting. Open a bottle, pour over ice and it is ready." },
+    { "title": "Single-serve bottles", "text": "Six 200 ml bottles in one pack, so each serving stays sealed and fresh until you open it." }
+  ],
+  "ingredients": ["Filtered water", "Coarse-ground 100% Arabica coffee"],
+  "ingredientsNote": "No added sugar. Always check the label on your pack for the full ingredient and allergen list.",
+  "howToServe": [
+    "Keep the bottle in the fridge at 2–6°C until you are ready to drink it.",
+    "Shake gently, then pour over a glass of ice.",
+    "Drink it plain, or add milk or a splash of water if you like it lighter.",
+    "Once opened, keep it refrigerated and finish within 7 days."
+  ],
+  "faqs": [
+    { "q": "How should I store the cold brew?", "a": "Keep it refrigerated at 2–6°C. Once a bottle is opened, finish it within 7 days." },
+    { "q": "How much caffeine is in one bottle?", "a": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine." },
+    { "q": "Can I drink it during pregnancy or with a heart condition?", "a": "Daily Brew products are food, not medicine. If you are pregnant, have a heart condition or take medication, please ask your doctor first." },
+    { "q": "How long will my order take to arrive?", "a": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on your pin code." }
+  ],
+  "reviewsDisclaimer": "Sample reviews written for this demo page. They are not real customer testimonials.",
+  "reviews": [
+    { "name": "Sample reviewer A", "city": "Bengaluru", "rating": 5, "title": "Perfect over ice", "text": "Smooth and not bitter at all. I keep two bottles in the fridge for the work week.", "date": "2026-11-18" },
+    { "name": "Sample reviewer B", "city": "Pune", "rating": 4, "title": "Great for busy mornings", "text": "Quick to pour and tastes good with a little milk. I would like a bigger pack size too.", "date": "2026-11-09" },
+    { "name": "Sample reviewer C", "city": "Delhi", "rating": 5, "title": "Better than my café run", "text": "Strong enough to wake me up, mellow enough to drink black.", "date": "2026-10-28" }
+  ]
+}

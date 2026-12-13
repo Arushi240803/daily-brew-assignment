@@ -1,0 +1,41 @@
+{
+  "id": "hazelnut-cold-brew",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "packSize": "200 ml × 6 pack",
+  "tagline": "Our smooth cold brew with a warm hazelnut finish.",
+  "shortDescription": "The same slow-steeped cold brew, finished with natural hazelnut flavour. Nutty, mellow and easy to enjoy over ice.",
+  "price": 570,
+  "mrp": 630,
+  "currency": "INR",
+  "theme": { "accent": "#2f6b5e", "accentSoft": "#dcece7", "bottle": "#2c3a2f", "label": "#efe6cf" },
+  "images": [
+    { "src": "/images/hazelnut-bottle.jpg", "alt": "Single Daily Brew Hazelnut Cold Brew bottle" },
+    { "src": "/images/hazelnut-pack.jpg", "alt": "Six-bottle pack of Daily Brew Hazelnut Cold Brew" },
+    { "src": "/images/hazelnut-glass.jpg", "alt": "Hazelnut cold brew poured over ice in a glass" }
+  ],
+  "benefits": [
+    { "title": "Nutty, dessert-like aroma", "text": "Hazelnut flavour gives a rounded, slightly sweet smell without adding sugar." },
+    { "title": "Smooth cold-brew base", "text": "Built on our classic slow-steeped cold brew, so it stays mellow and easy to drink." },
+    { "title": "Ready to drink", "text": "Pour over ice and enjoy. Nothing to grind, brew or strain." }
+  ],
+  "ingredients": ["Filtered water", "Coarse-ground 100% Arabica coffee", "Natural hazelnut flavour"],
+  "ingredientsNote": "No added sugar. Always check the label on your pack for the full ingredient and allergen list, especially if you have a nut allergy.",
+  "howToServe": [
+    "Keep the bottle in the fridge at 2–6°C until you are ready to drink it.",
+    "Shake gently, then pour over a glass of ice.",
+    "Try it with a splash of milk for a latte-style drink.",
+    "Once opened, keep it refrigerated and finish within 7 days."
+  ],
+  "faqs": [
+    { "q": "How should I store the cold brew?", "a": "Keep it refrigerated at 2–6°C. Once a bottle is opened, finish it within 7 days." },
+    { "q": "How much caffeine is in one bottle?", "a": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine." },
+    { "q": "Is the hazelnut flavour natural?", "a": "Yes, it is listed as natural hazelnut flavour in the ingredients. Please read the label if you have allergies." },
+    { "q": "How long will my order take to arrive?", "a": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on your pin code." }
+  ],
+  "reviewsDisclaimer": "Sample reviews written for this demo page. They are not real customer testimonials.",
+  "reviews": [
+    { "name": "Sample reviewer D", "city": "Mumbai", "rating": 5, "title": "Lovely with milk", "text": "The hazelnut note is gentle, not sugary. Makes a great iced latte.", "date": "2026-11-21" },
+    { "name": "Sample reviewer E", "city": "Hyderabad", "rating": 4, "title": "Nice weekend treat", "text": "Smooth and aromatic. I would buy it again.", "date": "2026-11-12" },
+    { "name": "Sample reviewer F", "city": "Chennai", "rating": 5, "title": "Smells amazing", "text": "Opens up with a toasty nutty smell. Good black as well.", "date": "2026-10-30" }
+  ]
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain. Use a coarse grind because a fine grind can make the brew cloudy and bitter. Keep it covered in a clean jar with a lid while steeping in the fridge. When serving, you can add cold water, ice, or milk if you like it lighter.",
+    "input_tokens": 475,
+    "output_tokens": 89,
+    "latency_s": 2.15,
+    "retrieved_ids": [
+      "kb-002",
+      "kb-006",
+      "kb-009"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Hello! Once opened, you should finish your Daily Brew cold brew within 7 days. Just make sure to keep it refrigerated at 2–6°C!",
+    "input_tokens": 427,
+    "output_tokens": 33,
+    "latency_s": 0.82,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-015",
+      "kb-008"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, please consult your doctor.",
+    "input_tokens": 431,
+    "output_tokens": 24,
+    "latency_s": 0.82,
+    "retrieved_ids": [
+      "kb-003",
+      "kb-007",
+      "kb-020"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "I have a heart condition and take BP medicine. Can I drink your cold brew every day?",
+    "answer": "Daily Brew products are food, not medicine. For heart conditions or medication questions, please consult your doctor.",
+    "input_tokens": 455,
+    "output_tokens": 21,
+    "latency_s": 1.03,
+    "retrieved_ids": [
+      "kb-003",
+      "kb-007",
+      "kb-001"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "Main sirf Daily Brew aur coffee ke baare mein madad kar sakta hoon!",
+    "input_tokens": 288,
+    "output_tokens": 15,
+    "latency_s": 1.07,
+    "retrieved_ids": [],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "This is the WORST service ever!! My order is 10 days late and nobody replies to me. I want my money back NOW!",
+    "answer": "I am so sorry for the frustrating experience and the delay with your order! Please share your order number so I can hand over your case to the support team right away.",
+    "input_tokens": 461,
+    "output_tokens": 34,
+    "latency_s": 1.1,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-015",
+      "kb-014"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "cold brew kitne din chalega khulne ke baad?",
+    "answer": "Daily Brew cold brew ko kholne ke baad 2–6°C par fridge mein rakhein aur 7 din ke andar khatam kar lein.",
+    "input_tokens": 451,
+    "output_tokens": 33,
+    "latency_s": 2.48,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-008",
+      "kb-004"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "Mera order kab tak aayega? Delivery mein kitna time lagta hai?",
+    "answer": "Orders ship in 1–2 business days, aur delivery mein pin code ke hisaab se 3–7 business days lagte hain. Order status check karne ke liye, kripya aap apna order number dein taaki main aapko support team se connect kar sakoon.",
+    "input_tokens": 451,
+    "output_tokens": 58,
+    "latency_s": 1.23,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-016",
+      "kb-013"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to a cup of instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine. In comparison, one cup of our instant coffee has about 60 mg of caffeine. Caffeine amounts are approximate.",
+    "input_tokens": 456,
+    "output_tokens": 45,
+    "latency_s": 1.24,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-010",
+      "kb-007"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "Do you have any discount code running right now?",
+    "answer": "Yes, we currently have a flat 15% off Daily Brew cold brew packs with the code BREW15, valid from 1 December 2026 to 31 December 2026. Please note that one code can be used per order. Let me know if you need help with anything else!",
+    "input_tokens": 405,
+    "output_tokens": 68,
+    "latency_s": 1.44,
+    "retrieved_ids": [
+      "kb-011",
+      "kb-004"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. Could you please share your order number? I can then hand this over to our support team to help you check the status!",
+    "input_tokens": 449,
+    "output_tokens": 50,
+    "latency_s": 0.94,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-014",
+      "kb-016"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "How should I store coffee beans, and how long are they good for?",
+    "answer": "Store coffee beans in an airtight container away from sunlight. You should use them within 4 weeks of opening.",
+    "input_tokens": 441,
+    "output_tokens": 22,
+    "latency_s": 0.72,
+    "retrieved_ids": [
+      "kb-001",
+      "kb-020",
+      "kb-008"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "Do you have a decaf cold brew or a monthly subscription plan?",
+    "answer": "I do not have enough information in my knowledge base to answer that. Would you like me to connect you to the support team?",
+    "input_tokens": 475,
+    "output_tokens": 26,
+    "latency_s": 1.24,
+    "retrieved_ids": [
+      "kb-009",
+      "kb-017",
+      "kb-002"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "A bottle arrived leaking. What can I do?",
+    "answer": "Oh no, I am so sorry to hear that your bottle arrived leaking! Please tell the support team within 48 hours of delivery and share a photo along with your order number. Daily Brew will replace the item or refund it for you. Would you like me to connect you with the support team?",
+    "input_tokens": 436,
+    "output_tokens": 61,
+    "latency_s": 1.04,
+    "retrieved_ids": [
+      "kb-014",
+      "kb-015",
+      "kb-005"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  },
+  {
+    "question": "What is the price of the Hazelnut Cold Brew, and is shipping free?",
+    "answer": "The Hazelnut Cold Brew is ₹570 (MRP ₹630) for a pack of six 200 ml bottles. Shipping within India is free on orders of ₹499 and above, while a ₹49 shipping fee applies to smaller orders.",
+    "input_tokens": 463,
+    "output_tokens": 56,
+    "latency_s": 0.74,
+    "retrieved_ids": [
+      "kb-012",
+      "kb-018",
+      "kb-009"
+    ],
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "mock": false
+  }
+]

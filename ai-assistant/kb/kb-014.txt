@@ -1,0 +1,3 @@
+id: kb-014
+topic: returns
+text: If a product arrives damaged, leaking or is the wrong item, tell the support team within 48 hours of delivery and share a photo with the order number. Daily Brew will replace the item or refund it. Opened products cannot be returned for change of mind.

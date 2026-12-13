@@ -1,0 +1,3 @@
+id: kb-013
+topic: shipping
+text: Once an order ships, the customer receives an SMS and email with the courier name and the tracking (AWB) number. If tracking has not updated for 3 days, contact the support team with the order number.

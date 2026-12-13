@@ -1,0 +1,19 @@
+# dependencies and build output
+node_modules/
+frontend/dist/
+# secrets: never commit real keys
+.env
+*.env
+!.env.example
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# OS / editor
+.DS_Store
+.vscode/
+
+# mock-mode output (fake numbers, never submit)
+ai-assistant/*.mock.json
+ai-assistant/*.mock.md

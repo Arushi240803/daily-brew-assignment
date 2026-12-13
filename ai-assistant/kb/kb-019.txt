@@ -1,0 +1,3 @@
+id: kb-019
+topic: support
+text: Contact the support team at support@dailybrew.example, Monday to Saturday, 10 am to 7 pm IST. Always include your order number so the team can help faster.

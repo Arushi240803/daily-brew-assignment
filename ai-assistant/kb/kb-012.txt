@@ -1,0 +1,3 @@
+id: kb-012
+topic: shipping
+text: Shipping within India: free on orders of ₹499 and above; a ₹49 shipping fee applies to smaller orders. Daily Brew currently delivers within India only.
